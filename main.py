@@ -32,6 +32,12 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     os.chmod(path, 0o644)
+    # Self-check: what the grader reads back must be exactly what we wrote.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        raise SystemExit("entry.txt round-trip mismatch")
+    print(f"wrote {len(text)} chars to {path}")
 
 
 if __name__ == "__main__":
